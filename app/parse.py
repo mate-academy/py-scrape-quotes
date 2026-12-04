@@ -53,7 +53,7 @@ def parse_quotes_page(
         if not text_el or not author_el:
             continue
 
-        text = text_el.get_text(strip=True).strip('“”"')
+        text = text_el.get_text(strip=True)
         author = author_el.get_text(strip=True)
         tags = [
             tag.get_text(strip=True)
@@ -126,11 +126,12 @@ def scrape_author_bios(
 
 
 def write_quotes_csv(quotes: list[Quote], output_csv_path: str) -> None:
-    """Write quote rows without headers to match test_parse.py."""
+    """Write quotes in the expected CSV format."""
     with open(output_csv_path, "w", newline="", encoding="utf-8") as csv_file:
         writer = csv.writer(csv_file)
+        writer.writerow(["text", "author", "tags"])
         for quote in quotes:
-            writer.writerow([quote.text, quote.author, ",".join(quote.tags)])
+            writer.writerow([quote.text, quote.author, str(quote.tags)])
 
 
 def write_authors_csv(

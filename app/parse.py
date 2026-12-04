@@ -53,7 +53,7 @@ def parse_quotes_page(
         if not text_el or not author_el:
             continue
 
-        text = text_el.get_text(strip=True).strip("“”\"")
+        text = text_el.get_text(strip=True).strip('“”"')
         author = author_el.get_text(strip=True)
         tags = [
             tag.get_text(strip=True)
@@ -65,7 +65,8 @@ def parse_quotes_page(
             if about_el and about_el.get("href")
             else None
         )
-        parsed_items.append((Quote(text=text, author=author, tags=tags), author_url))
+        quote = Quote(text=text, author=author, tags=tags)
+        parsed_items.append((quote, author_url))
 
     next_el = soup.select_one("li.next a")
     next_url = (
